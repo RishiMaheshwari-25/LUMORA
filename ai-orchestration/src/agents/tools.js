@@ -5,8 +5,7 @@ import * as z from "zod";
 const sandboxId = "01a25968-1952-70a9-9f99-376a1c1e9e0f";
 
 const api = axios.create({
-    baseURL: "http://localhost",
-    headers: { Host: `${sandboxId}.agent.localhost` },
+    baseURL: `http://sandbox-service-${sandboxId}:3000`,
     timeout: 10000
 });
 
