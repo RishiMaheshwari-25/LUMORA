@@ -2,22 +2,35 @@ import axios from "axios"
 import {tool} from "langchain"
 import * as z from "zod";
 
-const sandboxId = "01a25968-1952-70a9-9f99-376a1c1e9e0f";
 
-const api = axios.create({
-    baseURL: `http://sandbox-service-${sandboxId}:3000`,
-    timeout: 10000
-});
+
+const getApi = (config) => {
+    const projectId = config?.context?.projectId;
+
+    if (!projectId) {
+        throw new Error("Project ID missing from runtime config");
+    }
+
+    return axios.create({
+        baseURL: `http://sandbox-service-${projectId}:3000`,
+        timeout: 10000
+    });
+};
 
 export const listFiles=tool(
-    async({})=>{
-        console.log("==============")
-        console.log("using list file tools")
-        console.log("==============")
+    async({},config)=>{
+        const api = getApi(config);
+        const writer=config.writer;
+        writer("Listing files in project directory..\n")
+
+        // console.log("==============")
+        // console.log("using list file tools")
+        // console.log("==============")
         const response=await api.get("/list-files")
-           console.log("==============")
-        console.log("response  list file tools",response.data)
-        console.log("==============")
+        //    console.log("==============")
+        // console.log("response  list file tools",response.data)
+        // console.log("==============")
+            writer("Files listed successfully." + "Files: " + response.data.files.join(",") + "\n");
         return JSON.stringify(response.data.files);
 
     },
@@ -28,14 +41,19 @@ export const listFiles=tool(
     }
 )
 export const readFiles=tool(
-    async({files=[]})=>{
-        console.log("=============")
-         console.log("using reading  file tools",files)
-         console.log("==============")
+    async({files=[]},config)=>{
+          const api = getApi(config);
+          const writer=config.writer;
+        
+        writer("Reading files..." + files.join(",") + "\n");
+        // console.log("=============")
+        //  console.log("using reading  file tools",files)
+        //  console.log("==============")
         const response=await api.get("/read-files", { params: { files: files.join(",") } });
-           console.log("==============")
-        console.log("response read file tools",response.data)
-        console.log("==============")
+        //    console.log("==============")
+        // console.log("response read file tools",response.data)
+        // console.log("==============")
+        writer("Files read successfully..\n")
         return JSON.stringify(response.data);
     },
      {
@@ -47,14 +65,19 @@ export const readFiles=tool(
     }
 )
 export const updateFiles=tool(
-    async({files})=>{
-        console.log("==============")
-         console.log("using updating file tools",files)
-         console.log("==============")
+    async({files},config)=>{
+          const api = getApi(config);
+        const writer=config.writer;
+      
+        writer("Updating files..." + files.map(f => f.file).join(",") + "\n");
+        // console.log("==============")
+        //  console.log("using updating file tools",files)
+        //  console.log("==============")
         const response=await api.patch("/update-files", { updates: files });
-           console.log("==============")
-        console.log("response of update file tools",response.data)
-        console.log("==============")
+        //    console.log("==============")
+        // console.log("response of update file tools",response.data)
+        // console.log("==============")
+        writer("File updated successfully..\n")
          return JSON.stringify(response.data.results)
     },
     {
