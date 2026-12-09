@@ -2,7 +2,7 @@ import axios from "axios"
 import {tool} from "langchain"
 import * as z from "zod";
 
-const sandboxId = "01a25442-6d27-7373-8114-2bba19df03cb";
+const sandboxId = "01a25968-1952-70a9-9f99-376a1c1e9e0f";
 
 const api = axios.create({
     baseURL: "http://localhost",
