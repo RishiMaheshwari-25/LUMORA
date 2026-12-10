@@ -31,6 +31,9 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_SANDBOX_PROXY_TARGET || 'http://localhost:8080',
           changeOrigin: true,
         },
+        '/api/auth': {
+          target: env.VITE_AUTH_PROXY_TARGET || 'http://localhost:3001',
+        },
         '/api/ai': {
           target: env.VITE_AI_PROXY_TARGET || 'http://localhost:4000',
           changeOrigin: true,

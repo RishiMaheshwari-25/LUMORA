@@ -1,14 +1,15 @@
 import "dotenv/config"
-import {ChatGoogle} from "@langchain/google"
+// import {ChatGoogle} from "@langchain/google"
+import { ChatMistralAI } from "@langchain/mistralai"
 // import { ChatOpenAI } from "@langchain/openai";
 import { listFiles,readFiles,updateFiles } from "./tools.js";
 import { createAgent } from "langchain";
 
-const model = new ChatGoogle({
-    model: "gemini-3.5-flash-lite",
-    temperature: 0,
-    apiKey: process.env.GEMINI_API_KEY,
-});
+// const model = new ChatGoogle({
+//     model: "gemini-3.5-flash-lite",
+//     temperature: 0,
+//     apiKey: process.env.GEMINI_API_KEY,
+// });
 // const model = new ChatOpenAI({
 //     model: "nvidia/nemotron-3-ultra-550b-a55b:free",
 //     temperature: 0,
@@ -17,6 +18,11 @@ const model = new ChatGoogle({
 //         baseURL: "https://openrouter.ai/api/v1"
 //     }
 // });
+const model = new ChatMistralAI({
+    model: "mistral-large-latest",
+    apiKey: process.env.MISTRALAI_API_KEY,
+    "temperature": 0.7,
+})
 const agent=createAgent({
     model,
     tools:[listFiles,readFiles,updateFiles],
