@@ -5,7 +5,7 @@ import { listFiles,readFiles,updateFiles } from "./tools.js";
 import { createAgent } from "langchain";
 
 const model = new ChatGoogle({
-    model: "gemini-3.5-flash",
+    model: "gemini-3.5-flash-lite",
     temperature: 0,
     apiKey: process.env.GEMINI_API_KEY,
 });
