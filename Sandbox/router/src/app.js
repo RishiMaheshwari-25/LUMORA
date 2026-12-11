@@ -1,6 +1,7 @@
 import express from "express"
 import morgan from "morgan"
 import http from "http";
+import { refreshTTL } from "./config/redis.js";
 import {createProxyMiddleware} from "http-proxy-middleware"
 import {createProxyServer} from "httpxy"
 const app=express();
@@ -43,10 +44,12 @@ function getAgentProxy(sandboxId){
     return agentProxies[sandboxId]
 }
 
-app.use((req,res,next)=>{
+app.use(async(req,res,next)=>{
     const host=req.headers.host;
     const sandboxId=host.split(".")[0]; 
     const targetUrl=`http://sandbox-service-${sandboxId}`
+    
+    await refreshTTL(sandboxId);
     if(host.split(".")[1]=="agent"){
       return getAgentProxy(sandboxId)(req,res,next)
     }
