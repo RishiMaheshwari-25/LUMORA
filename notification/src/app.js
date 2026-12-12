@@ -12,7 +12,7 @@ app.use(morgan('dev'));
         status: "OK"
     })
  })
-app.get("/_status/ready",(req,res)=>{
+app.get("/_status/readyz",(req,res)=>{
     res.status(200).json({
         status: "ready"
     })
