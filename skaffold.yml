@@ -35,6 +35,10 @@ build:
       context: Sandbox/agent
       docker:
        dockerfile: dockerfile
+    - image: sync-agent
+      context: Sandbox/sync-agent
+      docker:
+       dockerfile: dockerfile
     - image: router
       context: Sandbox/router
       docker:

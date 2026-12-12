@@ -29,17 +29,17 @@ router.post("/start",authMiddleware,async(req,res)=>{
     const projectId=req.body.projectId;
     const project=await Project.findOne({_id:projectId,user:req.user.id})
     if(!project){
-        res.status(404).json({
+       return  res.status(404).json({
             message:"Project not found or acces denied"
         })
     }
     const sandboxId=uuid();
     await Promise.all([
-        createPod(sandboxId),
+        createPod(sandboxId,projectId),
         createService(sandboxId),
         createSandboxKey(sandboxId) 
     ])
-    res.status(201).json({
+    return res.status(201).json({
         message:"Sandbox started successfully",
         status:"success",
         sandboxId:sandboxId,
