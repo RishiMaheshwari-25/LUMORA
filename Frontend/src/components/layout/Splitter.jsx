@@ -22,7 +22,7 @@ export default function Splitter({ orientation = 'vertical', onDrag }) {
     <div
       onPointerDown={onPointerDown}
       role="separator"
-      className={`shrink-0 touch-none bg-zinc-800 transition hover:bg-violet-500 ${horizontal ? 'h-1 cursor-row-resize' : 'w-1 cursor-col-resize'}`}
+      className={`shrink-0 touch-none bg-white/5 transition hover:bg-gold-400/70 active:bg-gold-300 ${horizontal ? 'h-1 cursor-row-resize' : 'w-1 cursor-col-resize'}`}
     />
   )
 }

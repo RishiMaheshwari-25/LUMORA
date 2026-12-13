@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { SandboxProvider } from './context/SandboxContext'
 import { useSandbox } from './hooks/useSandbox'
 import StartScreen from './components/landing/StartScreen'
@@ -21,9 +22,11 @@ function Screen() {
 
 export default function App() {
   return (
-    <SandboxProvider>
-      <Screen />
-      <Toast />
-    </SandboxProvider>
+    <MotionConfig reducedMotion="user">
+      <SandboxProvider>
+        <Screen />
+        <Toast />
+      </SandboxProvider>
+    </MotionConfig>
   )
 }

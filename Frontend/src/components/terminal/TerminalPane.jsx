@@ -29,7 +29,7 @@ export default function TerminalPane() {
       cursorBlink: true,
       fontSize: 13,
       fontFamily: 'ui-monospace, "Cascadia Code", Menlo, Consolas, monospace',
-      theme: { background: '#09090b', foreground: '#e4e4e7', cursor: '#a78bfa', selectionBackground: '#4c1d95' },
+      theme: { background: '#09080f', foreground: '#e8e4dc', cursor: '#eecb85', selectionBackground: '#4a3b1f' },
     })
     const fit = new FitAddon()
     term.loadAddon(fit)
@@ -67,7 +67,7 @@ export default function TerminalPane() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-zinc-950">
-      <div className="flex h-8 shrink-0 items-center gap-2 border-b border-zinc-800 px-3 text-xs">
+      <div className="flex h-8 shrink-0 items-center gap-2 border-b border-white/5 px-3 text-xs">
         <span className="font-medium text-zinc-300">Terminal</span>
         <span className="flex items-center gap-1.5 text-zinc-500"><span className={`size-1.5 rounded-full ${dot}`} />{label}</span>
         <div className="ml-auto flex gap-1">

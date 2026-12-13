@@ -1,4 +1,5 @@
 import { AlertTriangle } from 'lucide-react'
+import { motion } from 'motion/react'
 import ActivityStep from './ActivityStep'
 import Spinner from '../ui/Spinner'
 
@@ -16,9 +17,9 @@ function RichText({ text }) {
 export default function Message({ msg }) {
   if (msg.role === 'user') {
     return (
-      <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-violet-600 px-3.5 py-2 text-sm whitespace-pre-wrap">{msg.text}</div>
-      </div>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-gold-300/25 bg-gold-300/10 px-3.5 py-2 text-sm break-words whitespace-pre-wrap text-gold-100">{msg.text}</div>
+      </motion.div>
     )
   }
   const streaming = msg.status === 'streaming'

@@ -79,13 +79,13 @@ export function SandboxProvider({ children }) {
     }
   }, [loadFile])
 
-  const start = useCallback(async () => {
-    dispatch({ type: 'STARTING' })
+  const start = useCallback(async (project) => {
+    dispatch({ type: 'STARTING', project })
     try {
-      const res = await startSandbox()
+      const res = await startSandbox(project._id)
       if (!res?.sandboxId) throw new Error(res?.message || 'Sandbox API returned no sandboxId')
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ id: res.sandboxId, previewUrl: res.previewUrl }))
-      dispatch({ type: 'BOOTING', id: res.sandboxId, previewUrl: res.previewUrl })
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ project, id: res.sandboxId, previewUrl: res.previewUrl }))
+      dispatch({ type: 'BOOTING', project, id: res.sandboxId, previewUrl: res.previewUrl })
       boot(res.sandboxId)
     } catch (err) {
       dispatch({ type: 'ERROR', error: err.message })
@@ -93,9 +93,9 @@ export function SandboxProvider({ children }) {
   }, [boot])
 
   const retryBoot = useCallback(() => {
-    const { id, previewUrl } = stateRef.current
-    if (!id) return start()
-    dispatch({ type: 'BOOTING', id, previewUrl })
+    const { project, id, previewUrl } = stateRef.current
+    if (!id) return start(project)
+    dispatch({ type: 'BOOTING', project, id, previewUrl })
     boot(id)
   }, [boot, start])
 
@@ -111,7 +111,7 @@ export function SandboxProvider({ children }) {
     let saved
     try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY)) } catch { /* ignore */ }
     if (saved?.id) {
-      dispatch({ type: 'BOOTING', id: saved.id, previewUrl: saved.previewUrl })
+      dispatch({ type: 'BOOTING', project: saved.project, id: saved.id, previewUrl: saved.previewUrl })
       boot(saved.id)
     }
     return () => bootAbort.current?.abort()

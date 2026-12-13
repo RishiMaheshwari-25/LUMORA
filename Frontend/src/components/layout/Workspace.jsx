@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { Code2, Eye, MessageSquare, TerminalSquare } from 'lucide-react'
 import TopBar from './TopBar'
 import Splitter from './Splitter'
@@ -23,12 +24,12 @@ export default function Workspace() {
   const show = (name) => (mobile === name ? 'flex' : 'hidden') + ' lg:flex'
 
   return (
-    <div className="flex h-full flex-col">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="flex h-full flex-col">
       <TopBar />
       <nav className="flex shrink-0 border-b border-zinc-800 lg:hidden">
         {TABS.map(([id, label, Icon]) => (
           <button key={id} onClick={() => setMobile(id)}
-            className={`flex flex-1 items-center justify-center gap-1.5 py-2 text-xs ${mobile === id ? 'border-b-2 border-violet-500 text-white' : 'text-zinc-500'}`}>
+            className={`flex flex-1 items-center justify-center gap-1.5 py-2 text-xs ${mobile === id ? 'border-b-2 border-gold-400 text-gold-100' : 'text-zinc-500'}`}>
             <Icon className="size-3.5" />{label}
           </button>
         ))}
@@ -42,11 +43,12 @@ export default function Workspace() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <div className={`${show('preview')} min-h-0 flex-1 flex-col`}>
-            <div className="flex h-9 shrink-0 gap-1 border-b border-zinc-800 bg-zinc-950 px-2 pt-1.5">
+            <div className="flex h-11 shrink-0 items-center gap-1 border-b border-white/5 bg-zinc-950 px-2">
               {[['preview', 'Preview', Eye], ['code', 'Code', Code2]].map(([id, label, Icon]) => (
                 <button key={id} onClick={() => setRightTab(id)}
-                  className={`flex items-center gap-1.5 rounded-t-md px-3 text-xs ${rightTab === id ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-200'}`}>
-                  <Icon className="size-3.5" />{label}
+                  className={`relative flex items-center rounded-full px-3.5 py-1.5 text-xs transition-colors ${rightTab === id ? 'text-gold-100' : 'text-zinc-500 hover:text-zinc-200'}`}>
+                  {rightTab === id && <motion.span layoutId="right-tab" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-full border border-gold-300/25 bg-gold-300/10" />}
+                  <span className="relative flex items-center gap-1.5"><Icon className="size-3.5" />{label}</span>
                 </button>
               ))}
             </div>
@@ -63,6 +65,6 @@ export default function Workspace() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }

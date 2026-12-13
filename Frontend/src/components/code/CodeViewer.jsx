@@ -22,8 +22,8 @@ export default function CodeViewer() {
 
   return (
     <div className="flex h-full min-h-0">
-      <aside className="flex w-52 shrink-0 flex-col border-r border-zinc-800 bg-zinc-950">
-        <div className="flex h-9 items-center justify-between border-b border-zinc-800 px-3 text-xs font-medium text-zinc-400">
+      <aside className="flex w-52 shrink-0 flex-col border-r border-white/5 bg-zinc-950">
+        <div className="flex h-9 items-center justify-between border-b border-white/5 px-3 text-xs font-medium text-zinc-400">
           Files
           <button onClick={refreshFiles} title="Refresh" className="text-zinc-500 hover:text-zinc-200"><RefreshCw className="size-3.5" /></button>
         </div>
@@ -31,7 +31,7 @@ export default function CodeViewer() {
       </aside>
 
       <section className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-zinc-800 px-3">
+        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-white/5 bg-zinc-950 px-3">
           <span className="truncate font-mono text-xs text-zinc-300">{path || 'No file selected'}{dirty && ' ●'}</span>
           {path && !isBinary(path) && text !== undefined && (
             <div className="ml-auto flex gap-1">

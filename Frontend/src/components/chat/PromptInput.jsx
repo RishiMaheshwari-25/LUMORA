@@ -14,8 +14,8 @@ export default function PromptInput() {
   }
 
   return (
-    <div className="shrink-0 border-t border-zinc-800 p-3">
-      <div className="flex items-end gap-2 rounded-xl border border-zinc-700 bg-zinc-900 p-2 focus-within:border-violet-500">
+    <div className="shrink-0 border-t border-white/5 p-3">
+      <div className="flex items-end gap-2 rounded-2xl panel p-2 transition focus-within:border-gold-300/50">
         <textarea
           rows={2}
           value={text}
@@ -27,9 +27,9 @@ export default function PromptInput() {
           className="max-h-40 min-h-10 flex-1 resize-none bg-transparent px-1 text-sm outline-none placeholder:text-zinc-500"
         />
         {busy ? (
-          <button onClick={stopStream} title="Stop" className="rounded-lg bg-zinc-700 p-2 hover:bg-zinc-600"><Square className="size-4" /></button>
+          <button onClick={stopStream} title="Stop" className="rounded-full bg-zinc-700 p-2.5 hover:bg-zinc-600"><Square className="size-4" /></button>
         ) : (
-          <button onClick={submit} disabled={!text.trim()} title="Send" className="rounded-lg bg-violet-600 p-2 hover:bg-violet-500 disabled:bg-zinc-700 disabled:text-zinc-500"><ArrowUp className="size-4" /></button>
+          <button onClick={submit} disabled={!text.trim()} title="Send" className="rounded-full bg-gradient-to-b from-gold-200 to-gold-400 p-2.5 text-zinc-950 transition hover:brightness-110 disabled:bg-none disabled:bg-zinc-800 disabled:text-zinc-600"><ArrowUp className="size-4" /></button>
         )}
       </div>
       <p className="mt-1.5 px-1 text-[11px] text-zinc-600">Enter to send · Shift+Enter for a new line</p>

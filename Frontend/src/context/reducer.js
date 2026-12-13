@@ -1,5 +1,6 @@
 export const initialState = {
   status: 'idle', // idle | starting | booting | ready | error
+  project: null, // { _id, title } - database project; `id` below is the sandbox id
   id: null,
   previewUrl: null,
   error: null,
@@ -48,9 +49,9 @@ export function reducer(state, a) {
     case 'RESET':
       return { ...initialState }
     case 'STARTING':
-      return { ...initialState, status: 'starting' }
+      return { ...initialState, status: 'starting', project: a.project }
     case 'BOOTING':
-      return { ...state, status: 'booting', id: a.id, previewUrl: a.previewUrl, error: null, bootTries: 0 }
+      return { ...state, status: 'booting', project: a.project, id: a.id, previewUrl: a.previewUrl, error: null, bootTries: 0 }
     case 'BOOT_TICK':
       return { ...state, bootTries: a.n }
     case 'READY':
