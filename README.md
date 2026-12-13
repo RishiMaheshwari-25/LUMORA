@@ -4,7 +4,30 @@
 https://github.com/user-attachments/assets/49ab9067-4d9b-486c-92db-0bc3ee30b36e
 
 
+# Lumora
+
 **Lumora is a prompt-to-website builder.** Sign in with Google, name a project, and describe what you want. An AI agent writes the React code inside an isolated Kubernetes sandbox, and you watch the result update live in your browser. You can also edit the files yourself and use a terminal inside the sandbox.
+
+## Project highlights
+
+- **Full-stack, end to end:** a React frontend, Node.js microservices, an AI agent and the Kubernetes infrastructure that runs them.
+- **Infrastructure created on demand:** the backend uses the Kubernetes API to create a new pod and service for each session, then removes them when idle.
+- **AI that acts, not just chats:** the agent uses tools to inspect the project and write code straight into the running app.
+- **Real-time experience:** agent progress streams over Server-Sent Events, the terminal runs over Socket.IO, and the preview updates through hot module reload.
+- **Microservice architecture:** authentication, notifications, AI orchestration, sandbox management and request routing are separate services.
+- **Event-driven messaging:** login emails go through a RabbitMQ queue, so sign-in does not wait for the email to be sent.
+
+## Engineering challenges solved
+
+| Challenge | Solution |
+| --- | --- |
+| Running each user's code separately | Every session gets its own pod with CPU and memory limits |
+| Reaching pods that are created at runtime | A custom reverse proxy routes HTTP and WebSocket traffic by subdomain |
+| Stopping idle pods from wasting resources | Redis keys with a 20-minute TTL; an expiry event triggers cleanup |
+| Keeping work after a pod is deleted | A sidecar container syncs files to S3 and restores them into the next pod |
+| Avoiding data loss during sync | Watching starts only after a successful restore, and operations on the same file run in order |
+| Keeping credentials out of storage | The sync agent skips `.env`, key and credential files |
+| Limiting what the backend can do in the cluster | An RBAC role restricted to managing pods and services |
 
 ## Features
 
