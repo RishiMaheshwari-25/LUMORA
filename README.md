@@ -1,5 +1,9 @@
 # Lumora
 
+
+https://github.com/user-attachments/assets/49ab9067-4d9b-486c-92db-0bc3ee30b36e
+
+
 **Lumora is a prompt-to-website builder.** Sign in with Google, name a project, and describe what you want. An AI agent writes the React code inside an isolated Kubernetes sandbox, and you watch the result update live in your browser. You can also edit the files yourself and use a terminal inside the sandbox.
 
 ## Features
