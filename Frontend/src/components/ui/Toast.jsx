@@ -1,11 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useSandbox } from '../../hooks/useSandbox'
 
-const tone = {
-  info: 'border-white/10 bg-zinc-900/90',
-  success: 'border-emerald-500/30 bg-emerald-950/90 text-emerald-100',
-  error: 'border-red-500/30 bg-red-950/90 text-red-100',
-}
+const tone = { info: 'bg-ink', success: 'bg-emerald-400', error: 'bg-red-400' }
 
 export default function Toast() {
   const { state } = useSandbox()
@@ -14,8 +10,9 @@ export default function Toast() {
     <AnimatePresence>
       {t && (
         <motion.div key={t.id} role="status"
-          initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }}
-          className={`fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border px-4 py-2.5 text-sm shadow-2xl backdrop-blur ${tone[t.kind] || tone.info}`}>
+          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
+          className="fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-2.5 rounded-xl border border-line bg-raised px-4 py-2.5 text-sm shadow-2xl">
+          <span className={`size-2 shrink-0 rounded-full ${tone[t.kind] || tone.info}`} />
           {t.message}
         </motion.div>
       )}

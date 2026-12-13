@@ -1,19 +1,14 @@
-import { useEffect, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { motion } from 'motion/react'
-import Logo from '../ui/Logo'
+import { useEffect, useRef, useState } from 'react'
+import { MessageSquare } from 'lucide-react'
+import Panel from '../layout/Panel'
+import Composer from './Composer'
 import Message from './Message'
-import PromptInput from './PromptInput'
 import { useSandbox } from '../../hooks/useSandbox'
+import { SUGGESTIONS } from '../../content'
 
-const SUGGESTIONS = [
-  'Build a modern landing page for a coffee shop',
-  'Create a todo app with a dark theme',
-  'Make a portfolio page with a hero and projects grid',
-]
-
-export default function ChatPanel() {
-  const { state, sendMessage } = useSandbox()
+export default function ChatPanel({ layout, resize, restore, onHide, className, style }) {
+  const { state, sendMessage, stopStream } = useSandbox()
+  const [text, setText] = useState('')
   const scroller = useRef(null)
   const stick = useRef(true)
 
@@ -28,28 +23,30 @@ export default function ChatPanel() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-zinc-950">
-      <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
-        {state.messages.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center text-center">
-            <Logo className="mb-4 size-10 drop-shadow-[0_0_18px_rgb(226_178_95/0.55)]" />
-            <h3 className="font-display text-3xl text-zinc-100">What do you want to build?</h3>
-            <p className="mt-1 text-sm text-zinc-500">The AI edits the code inside your sandbox.</p>
-            <div className="mt-5 flex w-full max-w-xs flex-col gap-2">
-              {SUGGESTIONS.map((s, i) => (
-                <motion.button key={s} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} onClick={() => sendMessage(s)}
-                  className="group flex items-center gap-2 rounded-2xl panel px-3.5 py-2.5 text-left text-xs text-zinc-300 transition-colors hover:border-gold-300/40 hover:text-zinc-100">
-                  <span className="flex-1">{s}</span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-zinc-600 group-hover:text-gold-300" />
-                </motion.button>
+    <Panel title="Chat" icon={MessageSquare} onHide={onHide} className={className} style={style}>
+      <div className="flex h-full min-h-0 flex-col">
+        <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3.5">
+          {state.messages.length === 0 ? (
+            <div className="flex min-h-full flex-col justify-end gap-2">
+              <p className="mb-1 text-sm text-muted">Your sandbox is ready. Start with an idea:</p>
+              {SUGGESTIONS.map((s) => (
+                <button key={s.label} type="button" onClick={() => sendMessage(s.prompt)}
+                  className="rounded-xl border border-line px-3 py-2 text-left text-xs text-muted transition-colors hover:bg-hover hover:text-ink">
+                  {s.prompt}
+                </button>
               ))}
             </div>
-          </div>
-        ) : (
-          state.messages.map((m) => <Message key={m.id} msg={m} />)
-        )}
+          ) : (
+            state.messages.map((m) => <Message key={m.id} msg={m} />)
+          )}
+        </div>
+        <div className="shrink-0 px-2 pb-2">
+          <Composer value={text} onChange={setText} busy={state.streaming} onStop={stopStream}
+            onSubmit={(v) => { sendMessage(v); setText('') }}
+            height={layout.composerH} onResize={(d) => resize('composerH', d)} onResetHeight={() => restore('composerH')}
+            placeholder="Ask for a change…" />
+        </div>
       </div>
-      <PromptInput />
-    </div>
+    </Panel>
   )
 }

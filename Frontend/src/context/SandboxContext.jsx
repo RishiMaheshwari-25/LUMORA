@@ -17,6 +17,7 @@ export function SandboxProvider({ children }) {
   const bootAbort = useRef(null)
   const chatAbort = useRef(null)
   const toastTimer = useRef(null)
+  const run = useRef(0) // bumped on start/reset so late responses are ignored
 
   useEffect(() => { stateRef.current = state }, [state])
 
@@ -80,15 +81,20 @@ export function SandboxProvider({ children }) {
   }, [loadFile])
 
   const start = useCallback(async (project) => {
+    const current = ++run.current
+    bootAbort.current?.abort()
+    chatAbort.current?.abort()
+    sessionStorage.removeItem(STORAGE_KEY)
     dispatch({ type: 'STARTING', project })
     try {
       const res = await startSandbox(project._id)
+      if (current !== run.current) return
       if (!res?.sandboxId) throw new Error(res?.message || 'Sandbox API returned no sandboxId')
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ project, id: res.sandboxId, previewUrl: res.previewUrl }))
       dispatch({ type: 'BOOTING', project, id: res.sandboxId, previewUrl: res.previewUrl })
       boot(res.sandboxId)
     } catch (err) {
-      dispatch({ type: 'ERROR', error: err.message })
+      if (current === run.current) dispatch({ type: 'ERROR', error: err.message })
     }
   }, [boot])
 
@@ -100,6 +106,7 @@ export function SandboxProvider({ children }) {
   }, [boot, start])
 
   const reset = useCallback(() => {
+    run.current++
     bootAbort.current?.abort()
     chatAbort.current?.abort()
     sessionStorage.removeItem(STORAGE_KEY)
@@ -147,6 +154,7 @@ export function SandboxProvider({ children }) {
       if (ac.signal.aborted) dispatch({ type: 'STREAM_END', id: asstId, status: 'stopped' })
       else dispatch({ type: 'STREAM_END', id: asstId, status: 'error', error: err.message })
     }
+    if (stateRef.current.id !== id) return // the user moved to another project
     await refreshFiles()
     if (changed) setTimeout(() => dispatch({ type: 'RELOAD_PREVIEW' }), 800)
   }, [refreshFiles])

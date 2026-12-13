@@ -8,9 +8,9 @@ function Node({ node, depth, active, onOpen }) {
   if (node.children) {
     return (
       <div>
-        <button onClick={() => setOpen(!open)} style={pad} className="flex w-full items-center gap-1 py-1 text-left text-xs text-zinc-300 hover:bg-zinc-800/70">
+        <button onClick={() => setOpen(!open)} style={pad} className="flex w-full items-center gap-1 py-1 text-left text-xs text-ink hover:bg-raised">
           {open ? <ChevronDown className="size-3.5 shrink-0" /> : <ChevronRight className="size-3.5 shrink-0" />}
-          <Folder className="size-3.5 shrink-0 text-gold-400/80" />
+          <Folder className="size-3.5 shrink-0 text-sky" />
           <span className="truncate">{node.name}</span>
         </button>
         {open && node.children.map((c) => <Node key={c.path} node={c} depth={depth + 1} active={active} onOpen={onOpen} />)}
@@ -19,7 +19,7 @@ function Node({ node, depth, active, onOpen }) {
   }
   return (
     <button onClick={() => onOpen(node.path)} style={{ paddingLeft: 8 + depth * 12 + 14 }}
-      className={`flex w-full items-center gap-1.5 py-1 text-left text-xs hover:bg-zinc-800/70 ${active === node.path ? 'bg-gold-300/10 text-gold-200 shadow-[inset_2px_0_0_var(--color-gold-400)]' : 'text-zinc-400'}`}>
+      className={`flex w-full items-center gap-1.5 py-1 text-left text-xs hover:bg-raised ${active === node.path ? 'bg-raised text-ink' : 'text-muted'}`}>
       <File className="size-3.5 shrink-0" />
       <span className="truncate">{node.name}</span>
     </button>
